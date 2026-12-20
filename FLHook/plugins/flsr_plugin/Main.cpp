@@ -1,4 +1,5 @@
 ﻿#include "Main.h"
+#include "ContentAPI.h"
 #include "CargoPods.h"
 #include "Carrier.h"
 #include "Cloak.h"
@@ -17,7 +18,6 @@
 #include "Mark.h"
 #include "NameLimiter.h"
 #include "NpcCloaking.h"
-#include "Pilots.h"
 #include "PlayerLootSpawning.h"
 #include "SpawnProtection.h"
 #include "Storage.h"
@@ -27,7 +27,6 @@
 #include "bugfixes/MissionAbortFix.h"
 #include "bugfixes/ShieldSync.h"
 #include "Missions/ShipSpawning.h"
-#include "Missions/Formations.h"
 #include "Missions/NpcAppearances.h"
 #include "Missions/NpcShipArchetypes.h"
 #include "Missions/BestPath.h"
@@ -68,9 +67,7 @@
 PLUGIN_RETURNCODE returncode;
 
 void LoadSettings() {
-    Pilots::ReadFiles();
     NpcAppearances::ReadFiles();
-    Formations::ReadFiles();
     NpcShipArchetypes::ReadFiles();
     BestPath::ReadFiles();
     NpcCloaking::ReadFiles();
@@ -132,6 +129,7 @@ EXPORT PLUGIN_INFO *Get_PluginInfo()
     p_PI->bMayPause = false;
     p_PI->bMayUnload = true;
     p_PI->ePluginReturnCode = &returncode;
+    p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Content::ConnectAPIs, PLUGIN_Init, 0));
     p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Timers::Update,PLUGIN_HkIServerImpl_Update, 0));
     
     p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&CargoPods::BaseEnter_After, PLUGIN_HkIServerImpl_BaseEnter_AFTER, 0));
@@ -188,11 +186,12 @@ EXPORT PLUGIN_INFO *Get_PluginInfo()
 
     p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Mark::SystemSwitchOutComplete_After, PLUGIN_HkIServerImpl_SystemSwitchOutComplete_AFTER, 0));
     p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Mark::PlayerLaunch_After, PLUGIN_HkIServerImpl_PlayerLaunch_AFTER, 0));
-    p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Mark::BaseEnter_After, PLUGIN_HkIServerImpl_BaseEnter_AFTER, 0));
     p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Mark::Send_FLPACKET_SERVER_CREATESHIP_AFTER, PLUGIN_HkIClientImpl_Send_FLPACKET_SERVER_CREATESHIP_AFTER, 0));
-    p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Mark::DisConnect, PLUGIN_HkIServerImpl_DisConnect, 0));
+    p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Mark::Send_FLPACKET_SERVER_CREATESOLAR_AFTER, PLUGIN_HkIClientImpl_Send_FLPACKET_SERVER_CREATESOLAR_AFTER, 0));
+    p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Mark::Send_FLPACKET_SERVER_CREATELOOT_AFTER, PLUGIN_HkIClientImpl_Send_FLPACKET_SERVER_CREATELOOT_AFTER, 0));
     p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Mark::SolarDestroyed, PLUGIN_SolarDestroyed, 0));
     p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Mark::ShipDestroyed, PLUGIN_ShipDestroyed, 0));
+    p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Mark::LootDestroyed, PLUGIN_LootDestroyed, 0));
     p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Mark::CreateNewCharacter_After, PLUGIN_HkIServerImpl_CreateNewCharacter_AFTER, 0));
     p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Mark::DestroyCharacter_After, PLUGIN_HkIServerImpl_DestroyCharacter_AFTER, 0));
     p_PI->lstHooks.push_back(PLUGIN_HOOKINFO((FARPROC *)&Mark::HkRename, PLUGIN_HkCb_Rename, 0));

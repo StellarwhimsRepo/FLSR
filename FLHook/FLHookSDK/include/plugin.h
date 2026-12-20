@@ -189,6 +189,7 @@ enum PLUGIN_CALLBACKS
 	PLUGIN_SolarColGrpDmg,
 	PLUGIN_GuidedDestroyed,
 	PLUGIN_MineDestroyed,
+	PLUGIN_LootDestroyed,
 	PLUGIN_AddGroupMember,
 	PLUGIN_AddGroupMember_AFTER,
 	PLUGIN_DelGroupMember,
@@ -238,6 +239,7 @@ enum PLUGIN_CALLBACKS
 	PLUGIN_ExecuteCommandString_Callback,
 	PLUGIN_ProcessEvent_BEFORE,
 	PLUGIN_LoadSettings,
+	PLUGIN_Init,
 	PLUGIN_Plugin_Communication,
 	PLUGIN_CALLBACKS_AMOUNT,
 };

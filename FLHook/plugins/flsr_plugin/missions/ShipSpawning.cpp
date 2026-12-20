@@ -1,13 +1,10 @@
 #include "ShipSpawning.h"
 #include "NpcAppearances.h"
-#include "../Pilots.h"
+#include "../../ContentAPI.h"
 #include "../Plugin.h"
 
 namespace ShipSpawning
 {
-	#define ADDR_CONTENT_GETMISSIONPROPERTIES 0xB87D0
-	typedef bool(__cdecl* _GetMissionProperties)(uint shipId, st6::vector<uint>& missionProps);
-
 	/* Code made by Venemon to register NPCs properly to the system. */
 
 	DWORD dummy;
@@ -258,9 +255,8 @@ namespace ShipSpawning
 		{
 			iShipTab->archetypeId = inspect->cobj->archetype->iArchID;
 
-			_GetMissionProperties GetMissionProperties = (_GetMissionProperties)CONTENT_ADDR(ADDR_CONTENT_GETMISSIONPROPERTIES);
 			st6::vector<uint> missionProps;
-			if (GetMissionProperties(iShipTab->archetypeId, missionProps))
+			if (Content::GetMissionProperties(iShipTab->archetypeId, missionProps))
 			{
 				const auto& missionPropertiesCount = missionProps.size();
 				iShipTab->missionProperties = (uint*)malloc(sizeof(uint) * missionPropertiesCount);
@@ -466,7 +462,9 @@ namespace ShipSpawning
 	static void SetPersonality(const uint shipId, const std::string& stateGraph, const uint pilotId, const uint overrideJobId)
 	{
 		pub::AI::SetPersonalityParams personality;
-		personality.personality = overrideJobId ? Pilots::GetPilotWithJob(pilotId, overrideJobId) : Pilots::GetPilot(pilotId);
+		Content::GetPilotPersonality(pilotId, personality.personality);
+		if (overrideJobId)
+			Content::ApplyPilotJob(ID_String(overrideJobId), personality.personality);
 		personality.state_graph = pub::StateGraph::get_state_graph(stateGraph.c_str(), pub::StateGraph::TYPE_LEADER);
 		personality.state_id = true;
 		personality.contentCallback = 0;

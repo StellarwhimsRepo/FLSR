@@ -93,7 +93,6 @@
     <ClCompile Include="missions\actions\ActSpawnShip.cpp">
       <Filter>Missions\Actions</Filter>
     </ClCompile>
-    <ClCompile Include="Pilots.cpp" />
     <ClCompile Include="missions\NpcAppearances.cpp">
       <Filter>Missions</Filter>
     </ClCompile>
@@ -148,9 +147,6 @@
     </ClCompile>
     <ClCompile Include="missions\conditions\CndDistObj.cpp">
       <Filter>Missions\Conditions</Filter>
-    </ClCompile>
-    <ClCompile Include="missions\Formations.cpp">
-      <Filter>Missions</Filter>
     </ClCompile>
     <ClCompile Include="missions\actions\ActSpawnFormation.cpp">
       <Filter>Missions\Actions</Filter>
@@ -378,6 +374,7 @@
     <ClCompile Include="bugfixes\ShieldSync.cpp">
       <Filter>Bugfixes</Filter>
     </ClCompile>
+    <ClCompile Include="ContentAPI.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Main.h" />
@@ -465,7 +462,6 @@
     <ClInclude Include="missions\actions\ActSpawnShip.h">
       <Filter>Missions\Actions</Filter>
     </ClInclude>
-    <ClInclude Include="Pilots.h" />
     <ClInclude Include="missions\NpcAppearances.h">
       <Filter>Missions</Filter>
     </ClInclude>
@@ -527,9 +523,6 @@
       <Filter>Missions\Conditions</Filter>
     </ClInclude>
     <ClInclude Include="missions\MsnFormation.h">
-      <Filter>Missions</Filter>
-    </ClInclude>
-    <ClInclude Include="missions\Formations.h">
       <Filter>Missions</Filter>
     </ClInclude>
     <ClInclude Include="missions\actions\ActSpawnFormation.h">
@@ -778,6 +771,7 @@
     <ClInclude Include="bugfixes\ShieldSync.h">
       <Filter>Bugfixes</Filter>
     </ClInclude>
+    <ClInclude Include="ContentAPI.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="curl\Makefile.am" />

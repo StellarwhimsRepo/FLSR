@@ -134,6 +134,7 @@ xcopy /y  "$(OutDir)$(TargetName).pdb" "$(FLHOOK_COPY_PATH)\flhook_plugins\"
     <ClCompile Include="CargoPods.cpp" />
     <ClCompile Include="Chat.cpp" />
     <ClCompile Include="Cloak.cpp" />
+    <ClCompile Include="ContentAPI.cpp" />
     <ClCompile Include="CounterMeasureRecharge.cpp" />
     <ClCompile Include="DeathPenalty.cpp" />
     <ClCompile Include="Duel.cpp" />
@@ -232,7 +233,6 @@ xcopy /y  "$(OutDir)$(TargetName).pdb" "$(FLHOOK_COPY_PATH)\flhook_plugins\"
     <ClCompile Include="missions\conditions\CndTrue.cpp" />
     <ClCompile Include="missions\conditions\Condition.cpp" />
     <ClCompile Include="missions\conditions\CndIniReader.cpp" />
-    <ClCompile Include="missions\Formations.cpp" />
     <ClCompile Include="missions\LifeTimes.cpp" />
     <ClCompile Include="missions\Mission.cpp" />
     <ClCompile Include="missions\MissionBoard.cpp" />
@@ -264,7 +264,6 @@ xcopy /y  "$(OutDir)$(TargetName).pdb" "$(FLHOOK_COPY_PATH)\flhook_plugins\"
     <ClCompile Include="missions\randomMissions\Offers.cpp" />
     <ClCompile Include="missions\randomMissions\RandomMissions.cpp" />
     <ClCompile Include="ConnectionLimiter.cpp" />
-    <ClCompile Include="Pilots.cpp" />
     <ClCompile Include="PlayerLootSpawning.cpp" />
     <ClCompile Include="PopUp.cpp" />
     <ClCompile Include="Insurance.cpp" />
@@ -284,6 +283,7 @@ xcopy /y  "$(OutDir)$(TargetName).pdb" "$(FLHOOK_COPY_PATH)\flhook_plugins\"
     <ClInclude Include="Carrier.h" />
     <ClInclude Include="Cloak.h" />
     <ClInclude Include="ConnectionLimiter.h" />
+    <ClInclude Include="ContentAPI.h" />
     <ClInclude Include="CounterMeasureRecharge.h" />
     <ClInclude Include="Crafting.h" />
     <ClInclude Include="DeathPenalty.h" />
@@ -381,7 +381,6 @@ xcopy /y  "$(OutDir)$(TargetName).pdb" "$(FLHOOK_COPY_PATH)\flhook_plugins\"
     <ClInclude Include="missions\conditions\Condition.h" />
     <ClInclude Include="missions\conditions\CndIniReader.h" />
     <ClInclude Include="missions\Dialog.h" />
-    <ClInclude Include="missions\Formations.h" />
     <ClInclude Include="missions\LifeTimes.h" />
     <ClInclude Include="missions\MatrixMath.h" />
     <ClInclude Include="missions\Mission.h" />
@@ -420,7 +419,6 @@ xcopy /y  "$(OutDir)$(TargetName).pdb" "$(FLHOOK_COPY_PATH)\flhook_plugins\"
     <ClInclude Include="missions\randomMissions\Factions.h" />
     <ClInclude Include="missions\randomMissions\Offers.h" />
     <ClInclude Include="missions\randomMissions\RandomMissions.h" />
-    <ClInclude Include="Pilots.h" />
     <ClInclude Include="PlayerLootSpawning.h" />
     <ClInclude Include="Plugin.h" />
     <ClInclude Include="SpawnProtection.h" />
